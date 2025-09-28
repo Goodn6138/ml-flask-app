@@ -1,1 +1,38 @@
-# Personal Portfolio Website\n\nThis repository contains a minimal personal portfolio website built with **Flask** for the backend and a simple **HTML** frontend.\n\n## Files Overview\n\n- **index.html** – The main HTML page displayed to visitors. It includes the provided snippet `<h1>Welcome to my site</h1>` and a brief description.\n- **app.py** – A tiny Flask application that serves `index.html` at the root URL (`/`).\n- **requirements.txt** – Lists the Python dependencies needed to run the project (Flask).\n- **README.md** – This file, summarizing the project and its purpose.\n\n## How to Run\n\n1. **Clone the repository**\n   ```bash\n   git clone https://github.com/your-username/portfolio.git\n   cd portfolio\n   ```\n\n2. **Create a virtual environment (optional but recommended)**\n   ```bash\n   python -m venv venv\n   source venv/bin/activate   # On Windows use `venv\Scripts\activate`\n   ```\n\n3. **Install dependencies**\n   ```bash\n   pip install -r requirements.txt\n   ```\n\n4. **Start the Flask server**\n   ```bash\n   python app.py\n   ```\n\n5. Open your browser and navigate to `http://127.0.0.1:5000/` to see the portfolio page.\n\n## Customisation\n\n- Replace the content inside `index.html` with your own portfolio information, links, and styling.\n- Add CSS or JavaScript files under a `static/` directory and reference them in the HTML if you want richer styling or interactivity.\n\n## License\n\nThis project is provided under the MIT License – feel free to use, modify, and share it as you wish.
+# ml-flask-app
+
+A cool kid‑friendly web application that lets children add two or three numbers together. The app uses a simple Flask backend and a playful HTML/JavaScript front‑end.
+
+## Features
+- Friendly UI with big buttons and easy‑to‑read inputs.
+- Supports adding two numbers (mandatory) and an optional third number.
+- Instant result displayed without page reload.
+- Python function `add(x, y)` (provided snippet) used for the calculation.
+
+## How it works
+- **Frontend** (`index.html`) presents a form where kids can type numbers.
+- When the form is submitted, JavaScript sends a JSON POST request to `/add`.
+- **Backend** (`app.py`) receives the numbers, uses the `add` function to compute the sum, and returns it as JSON.
+- The result is shown on the page.
+
+## Setup & Run
+
+```bash
+# Clone the repository (if hosted)
+git clone https://github.com/yourusername/ml-flask-app.git
+cd ml-flask-app
+
+# Create a virtual environment (optional but recommended)
+python -m venv venv
+source venv/bin/activate   # On Windows use `venv\\Scripts\\activate`
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Start the app
+python app.py
+```
+
+Open a browser and go to `http://127.0.0.1:5000/`. Have fun adding numbers!
+
+## License
+This project is licensed under the MIT License – feel free to use and share!

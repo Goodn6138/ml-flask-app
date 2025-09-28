@@ -1,1 +1,42 @@
-<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My Portfolio</title>\n  <link rel="stylesheet" href="/static/style.css">\n</head>\n<body>\n  <h1>Welcome to my site</h1>\n  <p>This is my personal portfolio website.</p>\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kid Friendly Adder</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        input { margin: 5px; padding: 5px; width: 60px; }
+        button { padding: 5px 10px; }
+        .result { margin-top: 20px; font-size: 1.2em; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Add Numbers Fun!</h1>
+    <form id="addForm">
+        <input type="number" name="num1" placeholder="First" required>
+        <input type="number" name="num2" placeholder="Second" required>
+        <input type="number" name="num3" placeholder="Third (optional)">
+        <button type="submit">Add</button>
+    </form>
+    <div class="result" id="result"></div>
+
+    <script>
+        document.getElementById('addForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = {
+                num1: formData.get('num1'),
+                num2: formData.get('num2'),
+                num3: formData.get('num3')
+            };
+            const response = await fetch('/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            document.getElementById('result').textContent = 'Result: ' + result.sum;
+        });
+    </script>
+</body>
+</html>
